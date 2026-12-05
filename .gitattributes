@@ -1,0 +1,7 @@
+# The deploy/ files are consumed by a Linux server (nginx, PHP-FPM, systemd,
+# sh). Pin them to LF so a checkout on Windows cannot add CR characters that
+# break a shebang or a config directive when the folder is copied across.
+* text=auto
+
+*.sh text eol=lf
+deploy/** text eol=lf
