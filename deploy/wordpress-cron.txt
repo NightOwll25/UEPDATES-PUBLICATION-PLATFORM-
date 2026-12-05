@@ -1,0 +1,3 @@
+# Add this only when DISABLE_WP_CRON is enabled in wp-config.php.
+# Replace www-data if the university server uses a different PHP-FPM user.
+*/5 * * * * www-data curl -fsS --max-time 30 "https://cms.uep.edu.ph/wp-cron.php?doing_wp_cron" >/dev/null 2>&1

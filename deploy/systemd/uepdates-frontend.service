@@ -1,0 +1,27 @@
+# Assumes the built frontend is installed at /opt/uepdates/frontend and its
+# environment file is /etc/uepdates/frontend.env. Adjust the Node path if needed.
+[Unit]
+Description=UEPDATES Public Frontend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=uepdates
+Group=uepdates
+WorkingDirectory=/opt/uepdates/frontend
+EnvironmentFile=/etc/uepdates/frontend.env
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/node server.mjs
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=20s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
