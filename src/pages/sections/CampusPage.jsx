@@ -9,6 +9,7 @@ import SectionArticleCard from "../../components/articles/SectionArticleCard";
 import ErrorMessage from "../../components/common/ErrorMessage";
 import EmptyState from "../../components/common/EmptyState";
 import LoadMoreButton from "../../components/common/LoadMoreButton";
+import { CardGridSkeleton } from "../../components/common/Skeletons";
 
 function CampusPage() {
   const [search, setSearch] = useState("");
@@ -41,15 +42,17 @@ function CampusPage() {
   }));
 
   return (
-    <SectionLayout
-      details={SECTION_DETAILS.campus}
-      heroStory={!search && !month && !year ? articles[0] : null}
-    >
+    <SectionLayout details={SECTION_DETAILS.campus}>
       <div className="section-content campus-layout">
         <div className="section-heading-row">
           <div>
             <p className="section-eyebrow">LATEST AROUND THE CAMPUS</p>
             <h2>Events and Activities</h2>
+            {/* The section's opener: what this page is, in one line. */}
+            <p className="campus-standfirst">
+              A photographic record of the people, places and events that make
+              up campus life.
+            </p>
           </div>
           <span className="section-count">{total} stories</span>
         </div>
@@ -57,9 +60,7 @@ function CampusPage() {
         <ArticleFilters {...filters} articles={articles} />
 
         {loading ? (
-          <p className="section-loading-state" role="status">
-            Loading Campus stories...
-          </p>
+          <CardGridSkeleton count={6} />
         ) : error ? (
           <ErrorMessage
             title="Unable to load Campus stories"

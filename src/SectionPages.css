@@ -7,132 +7,149 @@
 
 .section-page {
   min-height: 70vh;
-  background: #f5f7fa;
 }
 
-/* Shared navy hero for all section pages. */
+/* Content labels shared by every section page heading: a thin gold
+ * subtitle above the black section title. */
+.section-eyebrow {
+  margin: 0 0 9px;
+  color: #a07a27;
+  text-transform: uppercase;
+}
+
+/*
+ * Section banner: one campus photograph behind the section's masthead. The
+ * copy is centred in the frame, so every section reads the same whether its
+ * title runs to one line or two, and the photo stays open on both sides.
+ * Every section shares the home banner's height and the same gold accent,
+ * so the header treatment never changes between sections.
+ */
 .section-hero {
+  --banner-accent: #e8b84b;
+
   position: relative;
   display: grid;
-  height: 448px;
+  /* The same height as the home lead banner. */
+  align-content: center;
   overflow: hidden;
-  grid-template-columns: minmax(0, 1.06fr) minmax(340px, 0.94fr);
+  isolation: isolate;
   color: #fff;
-  background:
-    radial-gradient(ellipse at 18% 0%, #34476a 0%, transparent 42%),
-    linear-gradient(120deg, #101e3b, #172b50 72%, #243b60);
+  /* The same gold rule the section cards use as their accent. */
+  border-bottom: 2px solid rgb(201 155 53 / 80%);
+  background: #101e3b;
+  container-type: inline-size;
 }
 
-.section-hero::after {
+.section-hero-photo {
   position: absolute;
-  right: 48%;
-  bottom: -190px;
-  width: 360px;
-  height: 360px;
-  border: 1px solid rgb(232 184 75 / 14%);
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 45px rgb(232 184 75 / 4%),
-    0 0 0 90px rgb(232 184 75 / 3%);
-  content: "";
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 52%;
+  filter: brightness(1.06) saturate(1.02) contrast(1.03);
+}
+
+/* One diagonal scrim: darkest where the copy sits (bottom left), open on
+ * the sky and the buildings above and to the right of it. */
+.section-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to top right,
+    rgb(6 12 24 / 94%) 0%,
+    rgb(8 15 30 / 76%) 40%,
+    rgb(10 21 41 / 30%) 70%,
+    rgb(16 30 59 / 6%) 100%
+  );
   pointer-events: none;
 }
 
+/* The copy keeps the same left rail as the section content below it, and
+ * leaves room under the meta line for the photo credit. */
 .section-hero-inner {
   position: relative;
-  z-index: 1;
-  display: flex;
-  height: 100%;
-  max-width: 760px;
-  padding: 38px 5.5%;
+  z-index: 2;
+  width: 100%;
+  margin: 0 auto;
   box-sizing: border-box;
-  align-items: flex-start;
-  justify-content: center;
-  flex-direction: column;
-}
-
-.section-hero-brand {
-  display: flex;
-  margin-bottom: 22px;
-  align-items: center;
-  gap: 12px;
-  color: #dce5ef;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 1.25px;
-  line-height: 1.45;
-  text-transform: uppercase;
-}
-
-.section-hero-brand img {
-  width: 54px;
-  height: 54px;
-  flex: 0 0 54px;
-  padding: 3px;
-  object-fit: contain;
-  background: #fff;
-  border-radius: 50%;
-}
-
-.section-hero-brand span {
-  max-width: 170px;
-  padding-left: 12px;
-  border-left: 2px solid var(--gold);
-}
-
-.section-hero-eyebrow,
-.section-eyebrow {
-  margin: 0 0 9px;
-  color: #b18a35;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
 }
 
 .section-hero-eyebrow {
-  color: #e8b84b;
-}
-
-.section-hero h1 {
-  margin: 0;
-  color: #fff;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(32px, 3.6vw, 46px);
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  line-height: 1.08;
-}
-
-.section-hero-inner > p:not(.section-hero-eyebrow) {
-  max-width: 650px;
-  margin: 13px 0 0;
-  color: #c9d2e1;
-  font-size: 13.5px;
-  line-height: 1.65;
-}
-
-.section-hero-meta {
   display: flex;
-  margin-top: 18px;
+  margin: 0 0 14px;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 9px;
-  color: #aebad0;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.7px;
+  gap: 12px;
+  color: var(--banner-accent);
+  font-weight: 800;
   text-transform: uppercase;
 }
 
-.section-hero-meta span:first-child {
-  padding: 6px 9px;
-  color: #f4d488;
-  background: rgb(232 184 75 / 12%);
-  border: 1px solid rgb(232 184 75 / 28%);
-  border-radius: 999px;
+.section-hero-eyebrow::before {
+  width: 30px;
+  height: 2px;
+  flex-shrink: 0;
+  background: currentColor;
+  content: "";
 }
 
+.section-hero h1 {
+  max-width: 820px;
+  margin: 0;
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  text-shadow: 0 2px 24px rgb(5 10 20 / 35%);
+  text-wrap: balance;
+}
+
+.section-hero-lede {
+  margin: 18px 0 0;
+  text-wrap: balance;
+}
+
+/* The section's standing, as one uppercase line under the lede. */
+.section-hero-meta {
+  display: flex;
+  margin: 20px 0 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.section-hero-meta span + span::before {
+  display: inline-block;
+  margin-right: 12px;
+  color: var(--banner-accent);
+  content: "•";
+}
+
+/* Attribution for the banner photograph (CC BY-SA 4.0). */
+.section-hero-credit {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  z-index: 2;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.section-hero-credit a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgb(255 255 255 / 25%);
+}
+
+.section-hero-credit a:hover,
+.section-hero-credit a:focus-visible {
+  color: rgb(255 255 255 / 78%);
+}
 .section-artwork {
   position: relative;
   min-width: 0;
@@ -166,9 +183,7 @@
 
 /* Shared page content container and headings. */
 .section-content {
-  max-width: 1320px;
   margin: 0 auto;
-  padding: 52px 4.5% 64px;
 }
 
 .section-heading-row {
@@ -182,11 +197,7 @@
 .section-heading-row h2,
 .monthly-stories > h2 {
   margin: 0;
-  color: #14213d;
-  font-family: "Manrope", sans-serif;
-  font-size: 25px;
   font-weight: 800;
-  letter-spacing: -0.7px;
   line-height: 1.35;
 }
 
@@ -196,10 +207,7 @@
 
 .section-loading-state {
   padding: 42px 22px;
-  color: #657084;
-  background: #fff;
   border: 1px solid #e1e5ec;
-  border-radius: 12px;
   text-align: center;
 }
 
@@ -210,9 +218,6 @@
 
 .section-intro {
   margin: 8px 0 0;
-  color: #657084;
-  font-size: 13px;
-  line-height: 1.7;
 }
 
 .section-count {
@@ -231,7 +236,6 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   color: #e8c46e;
-  background: linear-gradient(135deg, #101e3b, #243b60);
 }
 
 .section-placeholder-image .section-artwork,
@@ -276,7 +280,6 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 18px;
 }
 
 .section-article-meta {
@@ -284,21 +287,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 10px;
 }
 
 .section-label {
-  color: #8b6822;
-  font-size: 9px;
   font-weight: 800;
-  letter-spacing: 1px;
   text-transform: uppercase;
 }
 
 .section-date {
   margin: 0;
-  color: #778195;
-  font-size: 10px;
   white-space: nowrap;
 }
 
@@ -330,17 +327,10 @@
 
 .section-read-more {
   display: inline-flex;
-  align-items: center;
   gap: 6px;
   margin-top: auto;
   padding-top: 15px;
-  color: #14213d;
-  font-size: 11px;
   font-weight: 800;
-}
-
-.section-read-more:hover {
-  color: #a07a27;
 }
 
 /* University: featured story followed by monthly article listings. */
@@ -350,8 +340,6 @@
   overflow: hidden;
   background: #fff;
   border: 1px solid #e1e5ec;
-  border-radius: 16px;
-  box-shadow: 0 8px 26px rgb(20 35 60 / 6%);
 }
 
 .section-featured-card .section-placeholder-image {
@@ -365,13 +353,7 @@
   padding: clamp(24px, 4vw, 44px);
 }
 
-.section-featured-card .section-article-copy .section-article-title {
-  font-size: clamp(22px, 2.6vw, 32px);
-  line-height: 1.3;
-}
-
 .section-featured-card .section-article-copy > p:not(.section-date) {
-  font-size: 13px;
   -webkit-line-clamp: 4;
 }
 
@@ -393,15 +375,7 @@
   overflow: hidden;
   background: #fff;
   border: 1px solid #e1e5ec;
-  border-radius: 14px;
-  box-shadow: 0 4px 16px rgb(20 35 60 / 4%);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.section-article-card:hover {
-  border-color: #d3dae5;
-  box-shadow: 0 12px 28px rgb(20 35 60 / 9%);
-  transform: translateY(-3px);
 }
 
 /* Campus, University, and college publication grids. */
@@ -409,7 +383,6 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
-  gap: 20px;
 }
 
 /* Colleges: directory cards with monograms and publication-count areas. */
@@ -430,8 +403,6 @@
   overflow: hidden;
   background: #fff;
   border: 1px solid #e1e5ec;
-  border-radius: 12px;
-  box-shadow: none;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
@@ -487,16 +458,10 @@
 .college-card-copy h2 {
   margin: 0 0 7px;
   color: #14213d;
-  font-family: "Manrope", sans-serif;
-  font-size: 16px;
-  line-height: 1.4;
 }
 
 .college-card-copy p {
   margin: 0;
-  color: #657084;
-  font-size: 12px;
-  line-height: 1.6;
 }
 
 .college-card-footer {
@@ -506,7 +471,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  color: #8b6822;
   border-top: 1px solid #edf0f4;
   font-size: 10px;
   font-weight: 800;
@@ -623,9 +587,7 @@
 /* Newsletter: year collections and issue rows. */
 .newsletter-archive-layout {
   display: grid;
-  grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
   align-items: start;
-  gap: 24px;
 }
 
 .newsletter-archive-main {
@@ -644,7 +606,6 @@
 .newsletter-year-toggle {
   display: flex;
   width: 100%;
-  min-height: 108px;
   align-items: center;
   gap: 14px;
   padding: 18px;
@@ -677,9 +638,7 @@
 }
 
 .newsletter-year-copy strong {
-  color: #14213d;
   font-family: "Manrope", sans-serif;
-  font-size: 16px;
   line-height: 1.4;
 }
 
@@ -756,9 +715,7 @@
   margin: 0;
   color: #14213d;
   font-family: "Manrope", sans-serif;
-  font-size: 17px;
   letter-spacing: -0.25px;
-  line-height: 1.4;
 }
 
 .newsletter-issue-copy h3 a:hover {
@@ -769,9 +726,6 @@
   display: -webkit-box;
   overflow: hidden;
   margin: 0;
-  color: #657084;
-  font-size: 11px;
-  line-height: 1.65;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
 }
@@ -785,11 +739,7 @@
 }
 
 .newsletter-action-link {
-  display: inline-flex;
-  align-items: center;
   gap: 5px;
-  color: #14213d;
-  font-size: 11px;
   font-weight: 800;
   line-height: 1.5;
 }
@@ -798,10 +748,6 @@
   color: #8a6b2d;
   text-decoration: underline;
   text-underline-offset: 3px;
-}
-
-.newsletter-download-link {
-  color: #8a6b2d;
 }
 
 /* Announcements: scan-friendly notices with date blocks. */
@@ -818,19 +764,13 @@
   padding: 22px;
   background: #fff;
   border: 1px solid #e1e5ec;
-  border-left: 4px solid #c9a24a;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgb(20 35 60 / 4%);
+  /* The gold edge is held at full width but stays invisible until hover,
+     so revealing it never moves the card's contents. */
+  border-left: 4px solid transparent;
   color: inherit;
   text-decoration: none;
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.announcement-card:hover {
-  border-color: #d3dae5;
-  box-shadow: 0 12px 28px rgb(20 35 60 / 8%);
-  transform: translateY(-2px);
 }
 
 .announcement-copy > p {
@@ -838,10 +778,6 @@
 }
 
 /* Announcement text */
-.announcement-copy {
-  flex: 1;
-  min-width: 0;
-}
 
 /* Right-side arrow */
 .announcement-arrow {
@@ -870,9 +806,6 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #14213d;
-  background: #f7f0df;
-  border-radius: 8px;
 }
 
 .announcement-date-block span {
@@ -882,8 +815,6 @@
 }
 
 .announcement-date-block small {
-  color: #8b6822;
-  font-size: 10px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -897,88 +828,7 @@
   margin-top: 8px;
 }
 
-/* ---------- Comment form improvements ---------- */
-/* These styles enhance the existing form without changing submission logic. */
-
-.comment-form {
-  padding: 22px;
-  background: #f8f9fb;
-  border: 1px solid #e2e6ed;
-  border-radius: 12px;
-}
-
-.comment-form label {
-  display: block;
-  margin-bottom: 1px;
-}
-
-.comment-form input,
-.comment-form textarea {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px 14px;
-  color: #263248;
-  background: #fff;
-  border: 1px solid #d7dde7;
-  border-radius: 8px;
-  font: inherit;
-  font-size: 13px;
-  line-height: 1.6;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.comment-form input {
-  min-height: 44px;
-}
-
-.comment-form textarea {
-  min-height: 130px;
-  resize: vertical;
-}
-
-.comment-form input::placeholder,
-.comment-form textarea::placeholder {
-  color: #929bad;
-}
-
-.comment-form input:focus,
-.comment-form textarea:focus {
-  border-color: #a07a27;
-  outline: none;
-  box-shadow: 0 0 0 3px rgb(201 162 74 / 18%);
-}
-
-.comment-form button {
-  min-height: 42px;
-  padding: 11px 19px;
-  border-radius: 8px;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.comment-form button:hover {
-  transform: translateY(-1px);
-}
-
-.comment-form button:disabled {
-  opacity: 0.65;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.comment-item {
-  border: 1px solid #e4e8ef;
-}
-
-.comment-item + .comment-item {
-  margin-top: 12px;
-}
-
 /* Visible keyboard focus for links and buttons. */
-.section-page a:focus-visible,
-.section-page button:focus-visible {
-  outline: 3px solid #c9a24a;
-  outline-offset: 3px;
-}
 
 /* ---------- Section search and filter controls ---------- */
 
@@ -1005,16 +855,12 @@
 .section-page .section-content .section-search {
   display: flex;
   min-width: 0;
-  min-height: 44px;
   box-sizing: border-box;
   align-items: center;
   gap: 10px;
   padding: 10px 13px;
   border: 1px solid #d5dde8;
   border-radius: 8px;
-  background: #fbfcfe;
-  color: #657084;
-  font-size: 18px;
 }
 
 .section-page .section-content .section-search input {
@@ -1025,7 +871,6 @@
   border: 0;
   outline: none;
   background: transparent;
-  color: #17243b;
   font: inherit;
 }
 
@@ -1035,33 +880,23 @@
   box-shadow: none;
 }
 
-.section-page .section-content .section-search:focus-within {
-  outline: 2px solid #b58a32;
-  outline-offset: 2px;
-}
-
 /* Support the existing labeled select controls. */
 .section-page .section-content .section-filter {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  color: #344054;
-  font-size: 0.85rem;
 }
 
 .section-page .section-content select.section-filter-select,
 .section-page .section-content .college-sort-control select {
   width: 100%;
   min-width: 0;
-  min-height: 44px;
   padding: 10px 12px;
   box-sizing: border-box;
   border: 1px solid #d5dde8;
-  border-radius: 8px;
   background-color: #fff;
   color: #17243b;
   font: inherit;
-  font-size: 13px;
   cursor: pointer;
 }
 
@@ -1070,28 +905,15 @@
   min-width: 0;
   flex-direction: column;
   gap: 5px;
-  color: #657084;
-  font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
 }
 
-.section-page .section-content .section-filter select:focus-visible,
-.section-page .section-content select.section-filter-select:focus-visible,
-.section-page .section-content .college-sort-control select:focus-visible {
-  outline: 2px solid #b58a32;
-  outline-offset: 2px;
-}
-
 /* Back button used by section detail views. */
 .section-back-button {
   margin-bottom: 24px;
-  padding: 10px 14px;
   border: 1px solid #d9dee8;
-  border-radius: 8px;
-  background: #fff;
-  color: #17243b;
   font: inherit;
   cursor: pointer;
 }
@@ -1150,8 +972,6 @@ button.college-card:focus-visible {
 
 .college-detail-copy > p:last-child {
   margin: 0;
-  color: #657084;
-  font-size: 13px;
   line-height: 1.65;
 }
 
@@ -1162,13 +982,10 @@ button.college-card:focus-visible {
 /* ---------- Responsive layouts ---------- */
 
 @media (max-width: 1000px) {
-  .section-hero {
-    height: 448px;
-    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
-  }
-
+  
   .section-hero-inner {
-    padding: 32px 5%;
+    padding-right: 5%;
+    padding-left: 5%;
   }
 
   .section-artwork {
@@ -1207,47 +1024,53 @@ button.college-card:focus-visible {
 }
 
 @media (max-width: 900px) {
-  .newsletter-archive-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
+  
   .newsletter-issue-row {
     grid-template-columns: 120px minmax(0, 1fr);
   }
 }
 
 @media (max-width: 760px) {
-  .section-hero {
-    height: 604.8px;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) 238px;
+  /* The facts stack on narrow screens, so the banner grows with its copy
+     instead of clipping the tallest section. */
+  
+  
+  /* Narrow crops favour the buildings rather than the empty field. */
+  .section-hero-photo {
+    object-position: 32% 46%;
   }
 
-  .section-hero-inner {
-    height: 100%;
-    min-height: 0;
-    padding: 24px 5.5% 22px;
+  /* Full-width copy needs the scrim across the whole photo. */
+  .section-hero-scrim {
+    background: linear-gradient(
+      to top right,
+      rgb(6 12 24 / 95%) 0%,
+      rgb(8 15 30 / 84%) 45%,
+      rgb(10 21 41 / 52%) 75%,
+      rgb(16 30 59 / 20%) 100%
+    );
   }
 
-  .section-hero-brand {
-    margin-bottom: 15px;
-    gap: 9px;
-    font-size: 8px;
-  }
-
-  .section-hero-brand img {
-    width: 46px;
-    height: 46px;
-    flex-basis: 46px;
-  }
-
-  .section-hero-brand span {
-    max-width: 190px;
-    padding-left: 9px;
-  }
-
-  .section-hero-meta {
+  .section-hero-lede {
     margin-top: 16px;
+  }
+
+  /* The facts stack as short lines here, so a wrapped bullet can never
+     land at the start of a line. */
+  .section-hero-meta {
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    letter-spacing: 0.7px;
+  }
+
+  .section-hero-meta span + span::before {
+    display: none;
+  }
+
+  .section-hero-credit {
+    right: 5.5%;
+    bottom: 10px;
   }
 
   .section-artwork {
@@ -1255,10 +1078,7 @@ button.college-card:focus-visible {
     min-height: 0;
   }
 
-  .section-content {
-    padding: 36px 4.5% 48px;
   }
-}
 
 @media (max-width: 700px) {
   .section-heading-row {
@@ -1266,11 +1086,7 @@ button.college-card:focus-visible {
     flex-direction: column;
   }
 
-  .section-heading-row h2,
-  .monthly-stories > h2 {
-    font-size: 21px;
-  }
-
+  
   .college-grid,
   .newsletter-archive-grid,
   .section-article-grid {
@@ -1321,10 +1137,7 @@ button.college-card:focus-visible {
     font-size: 20px;
   }
 
-  .newsletter-year-copy strong {
-    font-size: 16px;
-  }
-
+  
   .newsletter-year-chevron {
     font-size: 22px;
   }
@@ -1353,10 +1166,6 @@ button.college-card:focus-visible {
 
   .section-featured-card .section-article-copy {
     padding: 22px;
-  }
-
-  .comment-form {
-    padding: 16px;
   }
 }
 
@@ -1452,5 +1261,1168 @@ button.college-card:focus-visible {
   .office-recent-list .section-article-copy {
     padding: 16px;
   }
+}
+
+/* ==========================================================================
+   Review layer — previous section style, with one thing kept
+   --------------------------------------------------------------------------
+   The editorial restyle of the section pages has been reverted. What is kept
+   here: the banner height. Delete this block to return completely to the
+   previous section style.
+   ========================================================================== */
+
+/* ---------- Banner height ---------- */
+
+.section-hero {
+  height: auto;
+  min-height: clamp(380px, 42vw, 560px);
+}
+
+@media (max-width: 1000px) {
+  .section-hero {
+    height: auto;
+    min-height: 420px;
+  }
+}
+/* ==========================================================================
+   University page — card design pass
+   --------------------------------------------------------------------------
+   Scoped to .university-layout, so the other section pages, their banners and
+   the shared card rules stay as they are. Delete this block to drop it.
+   ========================================================================== */
+
+/* ---------- Heading and count ---------- */
+
+.university-layout .section-heading-row {
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+
+/* The toolbar sits on the page itself — no panel — so the lead story below it
+   keeps the eye. */
+.university-layout .section-filter-bar {
+  margin-bottom: 30px;
+}
+
+/* ---------- Featured story ---------- */
+
+.university-layout .section-featured-card {
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  border: 1px solid #e4e8ef;
+  border-top: 3px solid #e8b84b;
+  border-radius: 18px;
+  box-shadow: 0 12px 34px rgb(20 35 60 / 8%);
+}
+
+.university-layout .section-featured-card .section-placeholder-image {
+  min-height: 400px;
+}
+
+/* The lead story is the page's one dark panel: the copy sits on navy so the
+   University page opens with weight the grid and the other sections lack. */
+.university-layout .section-featured-card .section-article-copy {
+  color: #fff;
+  padding: clamp(30px, 3.8vw, 50px);
+  background:
+    radial-gradient(ellipse at 100% 0%, rgb(232 184 75 / 13%), transparent 58%),
+    linear-gradient(155deg, #101e3b, #1b3156 60%, #223a5e);
+}
+
+/* Category on the left as a gold pill, date pushed to the far right. */
+.university-layout .section-featured-card .section-article-meta {
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.university-layout .section-featured-card .section-read-more {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 15px;
+  color: #fff;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.university-layout .section-featured-card .section-read-more span {
+  transition: transform 0.2s ease;
+}
+
+.university-layout .section-featured-card .section-read-more:hover {
+  color: #f0c768;
+}
+
+.university-layout .section-featured-card .section-read-more:hover span {
+  transform: translateX(3px);
+}
+
+/* ---------- Recent publication cards ---------- */
+
+.university-layout .section-article-grid {
+  gap: 22px;
+}
+
+.university-layout .section-article-card {
+  background: #fff;
+  border: 1px solid #e4e8ef;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgb(20 35 60 / 4%);
+}
+
+.university-layout .section-article-card:hover {
+  border-color: #d6dde8;
+  box-shadow: 0 14px 32px rgb(20 35 60 / 10%);
+  transform: translateY(-2px);
+}
+
+.university-layout .section-article-card .section-article-copy {
+  padding: 20px 20px 16px;
+}
+
+.university-layout .section-article-card .section-article-meta {
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* The read link becomes the card's foot, so every card ends on the same line. */
+.university-layout .section-article-card .section-read-more {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid #edf0f4;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.university-layout .section-article-card .section-read-more span {
+  transition: transform 0.2s ease;
+}
+
+.university-layout .section-article-card .section-read-more:hover {
+  color: #8a6b2d;
+}
+
+.university-layout .section-article-card .section-read-more:hover span {
+  transform: translateX(3px);
+}
+
+.university-layout .monthly-stories {
+  margin-top: 46px;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 1000px) {
+  .university-layout .section-featured-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  
+  .university-layout .section-featured-card .section-placeholder-image {
+    min-height: 240px;
+  }
+
+  .university-layout .section-featured-card .section-article-copy {
+    padding: 22px;
+  }
+
+  }
+/* ==========================================================================
+   Campus page — photo mosaic
+   --------------------------------------------------------------------------
+   Campus is the one section built as a wall of photographs: no lead story, no
+   list rows, no dropdowns and no category labels — just image tiles with the
+   story overlaid at the foot of each one. Scoped to .campus-layout.
+   ========================================================================== */
+
+/* The section opener: a larger heading and one line of standfirst, so the
+   photo wall below opens with intent rather than just appearing. */
+.campus-layout .section-heading-row {
+  align-items: flex-end;
+  margin-bottom: 22px;
+}
+
+.campus-layout .section-heading-row h2 {
+  font-size: 34px;
+  letter-spacing: -0.9px;
+  line-height: 1.15;
+}
+
+.campus-layout .campus-standfirst {
+  max-width: 58ch;
+  margin: 10px 0 0;
+  color: #5d6472;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.campus-layout .section-article-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Each story is a photograph, not a card with a separate copy block. */
+.campus-layout .section-article-card {
+  position: relative;
+  display: block;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  isolation: isolate;
+  background: #101e3b;
+  border: 0;
+  border-radius: 18px;
+  box-shadow: 0 8px 26px rgb(20 35 60 / 12%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.campus-layout .section-article-card:hover {
+  border: 0;
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgb(20 35 60 / 22%);
+}
+
+.campus-layout .section-placeholder-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+}
+
+.campus-layout .section-placeholder-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Scrim so white type stays legible over any photograph. */
+.campus-layout .section-placeholder-image::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  background: linear-gradient(
+    to top,
+    rgb(6 12 24 / 94%) 0%,
+    rgb(8 15 30 / 74%) 34%,
+    rgb(10 21 41 / 24%) 62%,
+    rgb(10 21 41 / 4%) 100%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.campus-layout .section-article-card:hover .section-placeholder-image img {
+  transform: scale(1.04);
+}
+
+.campus-layout .section-article-copy {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  padding: clamp(18px, 2vw, 28px);
+  color: #fff;
+}
+
+/* No category label: the date is the only stamp on the tile. */
+.campus-layout .section-label {
+  display: none;
+}
+
+.campus-layout .section-article-meta {
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.campus-layout .section-date {
+  padding: 5px 9px;
+  color: #fff;
+  background: rgb(255 255 255 / 14%);
+  border: 1px solid rgb(255 255 255 / 26%);
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  backdrop-filter: blur(2px);
+}
+
+.campus-layout .section-article-title {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 10px;
+  color: #fff;
+  font-size: clamp(19px, 2vw, 26px);
+  line-height: 1.24;
+  letter-spacing: -0.5px;
+  text-shadow: 0 2px 18px rgb(5 10 20 / 45%);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.campus-layout .section-article-title a {
+  color: inherit;
+}
+
+.campus-layout .section-article-title a:hover {
+  color: #f0c768;
+}
+
+.campus-layout .section-article-copy > p:not(.section-date) {
+  color: rgb(255 255 255 / 80%);
+  font-size: 12.5px;
+  line-height: 1.65;
+  -webkit-line-clamp: 2;
+}
+
+.campus-layout .section-read-more {
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 0;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.campus-layout .section-read-more span {
+  transition: transform 0.2s ease;
+}
+
+.campus-layout .section-read-more:hover {
+  color: #f0c768;
+}
+
+.campus-layout .section-read-more:hover span {
+  transform: translateX(4px);
+}
+
+@media (max-width: 700px) {
+  .campus-layout .section-heading-row h2 {
+    font-size: 26px;
+  }
+
+  .campus-layout .campus-standfirst {
+    font-size: 13px;
+  }
+
+  .campus-layout .section-article-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .campus-layout .section-article-card {
+    aspect-ratio: 4 / 3;
+  }
+
+  .campus-layout .section-article-copy {
+    padding: 18px;
+  }
+}
+/* ==========================================================================
+   Newsletter page — archive panel, year collections and issue rows
+   ========================================================================== */
+
+.newsletter-archive-layout {
+  grid-template-columns: minmax(240px, 310px) minmax(0, 1fr);
+  gap: 30px;
+}
+
+/* ---------- Archive panel ---------- */
+
+.newsletter-archive-sidebar {
+  padding: 20px 18px;
+  background: #fff;
+  border: 1px solid #e4e8ef;
+  border-radius: 16px;
+}
+
+.archive-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.archive-panel-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  color: #8b6822;
+  background: #fbf3df;
+  border: 1px solid #f0e3c2;
+  border-radius: 9px;
+  font-size: 15px;
+}
+
+.archive-panel-head h3 {
+  margin: 0;
+  color: #14213d;
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.archive-panel-intro {
+  margin: 10px 0 16px;
+  color: #657084;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.archive-year-list {
+  border-top: 1px solid #edf0f4;
+}
+
+.archive-year {
+  border-bottom: 1px solid #edf0f4;
+}
+
+.archive-year-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  color: #14213d;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.archive-year-toggle:hover {
+  color: #8a6b2d;
+}
+
+.archive-year-name {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3px;
+}
+
+.archive-year-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #7c8698;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.archive-year-chevron {
+  color: #8b6822;
+  font-size: 11px;
+}
+
+.archive-month-list {
+  margin-left: 2px;
+  padding: 0 0 10px 10px;
+  border-left: 1px solid #edf0f4;
+}
+
+.archive-month {
+  margin-top: 2px;
+}
+
+.archive-month-toggle {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  color: #4a5670;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.archive-month-toggle:hover {
+  color: #14213d;
+  background: #f6f8fb;
+}
+
+.archive-month-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #8a939f;
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.archive-publications {
+  padding: 2px 0 6px 8px;
+}
+
+.archive-publication {
+  display: block;
+  margin-top: 2px;
+  padding: 8px 9px;
+  color: #38455e;
+  border-radius: 8px;
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.archive-publication:hover {
+  color: #8a6b2d;
+  background: #fbf7ec;
+}
+
+.archive-publication-type {
+  display: block;
+  margin-bottom: 3px;
+  color: #8a939f;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.archive-publication.is-issue {
+  color: #785a19;
+}
+
+.archive-publication.is-issue .archive-publication-type {
+  color: #a07a27;
+}
+
+.archive-empty {
+  margin: 2px 9px 10px;
+  color: #8a939f;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ---------- Year collections ---------- */
+
+.newsletter-archive-layout .newsletter-archive-card {
+  margin-bottom: 18px;
+  border: 1px solid #e4e8ef;
+  border-radius: 16px;
+  box-shadow: 0 2px 10px rgb(20 35 60 / 4%);
+}
+
+.newsletter-archive-layout .newsletter-year-toggle {
+  min-height: 0;
+  gap: 16px;
+  padding: 20px;
+}
+
+.newsletter-archive-layout .newsletter-year-toggle:hover {
+  background: #fbfcfe;
+}
+
+.newsletter-archive-layout .newsletter-year-icon {
+  width: 46px;
+  height: 46px;
+  flex-basis: 46px;
+  border-radius: 11px;
+  font-size: 17px;
+}
+
+.newsletter-archive-layout .newsletter-year-copy strong {
+  font-size: 17px;
+  letter-spacing: -0.2px;
+}
+
+.newsletter-archive-layout .newsletter-year-count {
+  margin-top: 4px;
+  padding: 4px 9px;
+  font-size: 9px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.newsletter-archive-layout .newsletter-year-chevron {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  place-items: center;
+  color: #14213d;
+  border: 1px solid #e4e8ef;
+  border-radius: 50%;
+  font-size: 16px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.newsletter-archive-layout .newsletter-year-toggle:hover .newsletter-year-chevron {
+  background: #fbf3df;
+  border-color: #efe1bd;
+  transform: none;
+}
+
+/* ---------- Issue rows ---------- */
+
+.newsletter-archive-layout .newsletter-issues {
+  padding: 0 20px 8px;
+}
+
+.newsletter-archive-layout .newsletter-issue-row {
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px;
+  padding: 20px;
+  border-top: 1px solid #edf0f4;
+  border-radius: 12px;
+  transition: background 0.2s ease;
+}
+
+.newsletter-archive-layout .newsletter-issue-row:hover {
+  background: #fafbfd;
+}
+
+.newsletter-archive-layout .newsletter-issue-art {
+  height: 116px;
+  border-radius: 10px;
+}
+
+.newsletter-archive-layout .newsletter-issue-copy {
+  gap: 8px;
+}
+
+.newsletter-archive-layout .newsletter-issue-copy .section-date {
+  color: #8a6b2d;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.newsletter-archive-layout .newsletter-issue-copy h3 {
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.newsletter-archive-layout .newsletter-issue-copy > p:not(.section-date) {
+  font-size: 12.5px;
+  line-height: 1.65;
+  -webkit-line-clamp: 2;
+}
+
+.newsletter-archive-layout .newsletter-issue-copy .section-label {
+  font-size: 8.5px;
+  letter-spacing: 0.9px;
+}
+
+.newsletter-archive-layout .newsletter-issue-actions {
+  margin-top: 4px;
+  gap: 8px 18px;
+}
+
+.newsletter-archive-layout .newsletter-action-link {
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.newsletter-archive-layout .newsletter-action-link:hover {
+  border-bottom-color: #e8b84b;
+  text-decoration: none;
+}
+
+/* ---------- Narrow screens ---------- */
+
+@media (max-width: 1100px) {
+  .newsletter-archive-layout {
+    grid-template-columns: minmax(220px, 270px) minmax(0, 1fr);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .newsletter-archive-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .newsletter-archive-layout .newsletter-issue-row {
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .newsletter-archive-layout .newsletter-issue-art {
+    height: 100px;
+  }
+}
+
+@media (max-width: 640px) {
+  .newsletter-archive-layout .newsletter-issue-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .newsletter-archive-layout .newsletter-issue-art {
+    height: 170px;
+  }
+
+  .newsletter-archive-layout .newsletter-year-toggle {
+    padding: 16px;
+  }
+}
+
+/* ==========================================================================
+   Design system layer: section pages
+   --------------------------------------------------------------------------
+   The shared section frame, cards, filters and states expressed with the
+   tokens from index.css. Presentation only.
+   ========================================================================== */
+
+.section-page {
+  background: var(--color-page);
+}
+
+.section-eyebrow {
+  color: var(--color-accent-ink);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Section banner ---------- */
+
+.section-hero-inner {
+  max-width: var(--container);
+  padding: clamp(1.5rem, 4cqi, 3rem) var(--gutter) clamp(2.5rem, 5cqi, 3.5rem);
+}
+
+.section-hero-eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+}
+
+.section-hero h1 {
+  font-size: clamp(2rem, 1.3rem + 2.8cqi, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.section-hero-lede {
+  max-width: 58ch;
+  color: rgb(255 255 255 / 88%);
+  font-size: clamp(1rem, 0.92rem + 0.35cqi, 1.125rem);
+  line-height: var(--leading-normal);
+}
+
+.section-hero-meta {
+  color: rgb(255 255 255 / 80%);
+  font-size: var(--text-xs);
+}
+
+.section-hero-credit {
+  color: rgb(255 255 255 / 68%);
+  font-size: var(--text-2xs);
+}
+
+.section-hero-credit a {
+  border-bottom-color: rgb(255 255 255 / 40%);
+}
+
+.section-hero a:focus-visible,
+.section-hero button:focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+/* ---------- Section content ---------- */
+
+.section-content {
+  max-width: var(--container);
+  padding: clamp(1.75rem, 4vw, 3rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+}
+
+.section-heading-row h2,
+.monthly-stories > h2 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  letter-spacing: -0.015em;
+}
+
+.section-intro {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: var(--leading-relaxed);
+}
+
+.section-loading-state {
+  color: var(--color-text-muted);
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- Section cards ---------- */
+
+.section-article-card {
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.section-article-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.section-article-grid {
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.section-placeholder-image {
+  background: var(--color-surface-sunken);
+}
+
+.section-article-copy {
+  padding: var(--space-5);
+}
+
+.section-article-meta {
+  margin-bottom: var(--space-3);
+}
+
+.section-label {
+  color: var(--color-accent-ink);
+  font-size: var(--text-2xs);
+  letter-spacing: 0.08em;
+}
+
+.section-date {
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+}
+
+.section-read-more {
+  min-height: 44px;
+  align-items: center;
+  color: var(--color-brand);
+  font-size: var(--text-sm);
+}
+
+.section-read-more:hover {
+  color: var(--color-accent-ink);
+}
+
+.section-featured-card {
+  border-color: var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-featured-card .section-article-copy .section-article-title {
+  font-size: clamp(1.375rem, 1.15rem + 1vw, 2rem);
+  line-height: var(--leading-snug);
+}
+
+.section-featured-card .section-article-copy > p:not(.section-date) {
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: var(--leading-normal);
+}
+
+/* ---------- Filters, search and controls ---------- */
+
+.section-page a:focus-visible,
+.section-page button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.section-page .section-content .section-search {
+  min-height: 44px;
+  color: var(--color-text-subtle);
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 1.125rem;
+}
+
+.section-page .section-content .section-search input {
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+
+.section-page .section-content .section-search:focus-within {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.section-page .section-content .section-filter {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.section-page .section-content select.section-filter-select,
+.section-page .section-content .college-sort-control select {
+  min-height: 44px;
+  border-color: var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.section-page .section-content .college-sort-control {
+  color: var(--color-text-muted);
+  font-size: var(--text-2xs);
+}
+
+.section-page .section-content .section-filter select:focus-visible,
+.section-page .section-content select.section-filter-select:focus-visible,
+.section-page .section-content .college-sort-control select:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.section-back-button {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.section-back-button:hover {
+  border-color: var(--color-accent);
+  background: var(--gold-soft);
+}
+
+/* ---------- Colleges ---------- */
+
+.college-card {
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.college-card-copy h2 {
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  line-height: var(--leading-snug);
+}
+
+.college-card-copy p {
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.college-card-footer {
+  color: var(--color-text-muted);
+}
+
+.college-detail-copy > p:last-child {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
+
+/* ---------- Announcements ---------- */
+
+.announcement-card {
+  border-color: var(--color-border);
+  /* border-color above resets all four sides; keep the left edge reserved. */
+  border-left: 4px solid transparent;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.announcement-card:hover {
+  border-color: var(--color-border-strong);
+  border-left-color: #c9a24a;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Touch screens never hover, so the notice edge stays visible there. */
+@media (hover: none) {
+  .announcement-card {
+    border-left-color: #c9a24a;
+  }
+}
+
+.announcement-date-block {
+  color: var(--color-text);
+  background: var(--gold-soft);
+  border-radius: var(--radius-sm);
+}
+
+.announcement-date-block small {
+  color: var(--color-accent-ink);
+  font-size: var(--text-2xs);
+}
+
+.announcement-copy h2 {
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: var(--leading-snug);
+}
+
+.announcement-copy > p:not(.section-date) {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: var(--leading-normal);
+}
+
+/* ---------- Newsletter archive ---------- */
+
+.newsletter-year-toggle {
+  min-height: 64px;
+  border-radius: var(--radius-md);
+}
+
+.newsletter-year-copy strong {
+  color: var(--color-text);
+  font-size: 1.0625rem;
+}
+
+.newsletter-issue-copy h3 {
+  font-size: 1.0625rem;
+  line-height: var(--leading-snug);
+}
+
+.newsletter-issue-copy > p:not(.section-date) {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: var(--leading-normal);
+}
+
+.newsletter-action-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-brand);
+  font-size: var(--text-sm);
+}
+
+
+/* ---------- Narrow screens ---------- */
+
+/* The University lead story is the one dark copy panel: its text tokens are
+   light-on-navy, so they are declared here once instead of being overridden
+   by the light card defaults. */
+.university-layout .section-featured-card .section-article-copy .section-article-title,
+.university-layout .section-featured-card .section-article-copy .section-article-title a {
+  color: #fff;
+}
+
+.university-layout .section-featured-card .section-article-copy .section-article-title a:hover {
+  color: var(--gold);
+}
+
+.university-layout .section-featured-card .section-article-copy .section-label {
+  color: var(--gold);
+}
+
+.university-layout .section-featured-card .section-article-copy .section-date {
+  color: rgb(255 255 255 / 74%);
+}
+
+.university-layout .section-featured-card .section-article-copy > p:not(.section-date) {
+  color: rgb(255 255 255 / 86%);
+}
+
+.university-layout .section-featured-card .section-article-copy .section-read-more {
+  color: #fff;
+  border-top-color: rgb(255 255 255 / 22%);
+}
+
+.university-layout .section-featured-card .section-article-copy .section-read-more:hover {
+  color: var(--gold);
+}
+
+.university-layout .section-featured-card .section-article-copy :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+@media (max-width: 760px) {
+  /* The University pass bottom-aligns its heading row; once the row stacks,
+     that would right-align and clip the heading. */
+  .university-layout .section-heading-row,
+  .university-layout .monthly-stories > .section-heading-row {
+    align-items: flex-start;
+  }
+
+  .section-hero {
+    min-height: 360px;
+  }
+
+  .section-hero h1 {
+    font-size: clamp(1.75rem, 1.35rem + 4vw, 2.25rem);
+    line-height: 1.1;
+  }
+
+  .section-hero-lede {
+    font-size: 1rem;
+  }
+
+  .section-hero-inner,
+  .section-content {
+    padding-inline: var(--gutter);
+  }
+
+  .section-article-copy {
+    padding: var(--space-4);
+  }
+}
+
+/* ==========================================================================
+   Editorial polish
+   --------------------------------------------------------------------------
+   Presentation only: flat cards and squarer furniture.
+   ========================================================================== */
+
+/* Cards hold their place on the page rather than lifting on hover. */
+.section-article-card:hover,
+.college-card:hover,
+.announcement-card:hover {
+  transform: none;
+}
+
+.section-article-card:hover,
+.college-card:hover,
+.announcement-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.newsletter-archive-card {
+  border-color: var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xs);
+}
+
+.newsletter-issue-art {
+  border-radius: var(--radius-sm);
+}
+
+.newsletter-year-count {
+  border-radius: var(--radius-xs);
 }
 

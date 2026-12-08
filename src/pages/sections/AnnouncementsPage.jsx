@@ -8,6 +8,8 @@ import SectionLayout from "../../components/layout/SectionLayout";
 import ArticleFilters from "../../components/filters/ArticleFilters";
 import LoadMoreButton from "../../components/common/LoadMoreButton";
 import EmptyState from "../../components/common/EmptyState";
+import ErrorMessage from "../../components/common/ErrorMessage";
+import { ArticleListSkeleton } from "../../components/common/Skeletons";
 
 function AnnouncementsPage() {
   const [search, setSearch] = useState("");
@@ -55,11 +57,13 @@ function AnnouncementsPage() {
         />
 
         {loading ? (
-          <p className="section-loading-state" role="status">
-            Loading announcements...
-          </p>
+          <ArticleListSkeleton count={4} />
         ) : error ? (
-          <p role="alert">{error}</p>
+          <ErrorMessage
+            title="Unable to load announcements"
+            message={error}
+            hint="Reload the page to try again."
+          />
         ) : visibleItems.length > 0 ? (
           <>
             <div className="announcement-list">

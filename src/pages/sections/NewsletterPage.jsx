@@ -22,6 +22,7 @@ import NewsletterYearCard from "../../components/newsletter/NewsletterYearCard";
 import ErrorMessage from "../../components/common/ErrorMessage";
 import LoadMoreButton from "../../components/common/LoadMoreButton";
 import EmptyState from "../../components/common/EmptyState";
+import { CardGridSkeleton } from "../../components/common/Skeletons";
 
 const CURRENT_YEAR = String(new Date().getFullYear());
 
@@ -167,9 +168,6 @@ function NewsletterPage() {
           <div>
             <p className="section-eyebrow">PUBLICATION ARCHIVE</p>
             <h2>Newsletters and Archival</h2>
-            <p className="section-intro">
-              Browse newsletter issues and other publications by year and month.
-            </p>
           </div>
 
           <span className="section-count">
@@ -197,16 +195,11 @@ function NewsletterPage() {
               <div>
                 <p className="section-eyebrow">NEWSLETTER PUBLICATIONS</p>
                 <h2>Newsletter Issues</h2>
-                <p className="section-intro">
-                  Each year contains newsletter issues assigned to that year.
-                </p>
               </div>
             </div>
 
             {loading ? (
-              <div className="section-loading-state" role="status">
-                Loading newsletter issues...
-              </div>
+              <CardGridSkeleton count={4} />
             ) : error ? (
               <ErrorMessage
                 title="Unable to load newsletter issues"

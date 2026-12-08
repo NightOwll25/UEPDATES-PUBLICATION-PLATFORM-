@@ -9,6 +9,7 @@ import SectionArticleCard from "../../components/articles/SectionArticleCard";
 import ErrorMessage from "../../components/common/ErrorMessage";
 import EmptyState from "../../components/common/EmptyState";
 import LoadMoreButton from "../../components/common/LoadMoreButton";
+import { CardGridSkeleton } from "../../components/common/Skeletons";
 
 function UniversityPage() {
   const [search, setSearch] = useState("");
@@ -42,10 +43,7 @@ function UniversityPage() {
   const [featured, ...olderArticles] = articles;
 
   return (
-    <SectionLayout
-      details={SECTION_DETAILS.university}
-      heroStory={!search && !month && !year ? articles[0] : null}
-    >
+    <SectionLayout details={SECTION_DETAILS.university}>
       <div className="section-content university-layout">
         <div className="section-heading-row">
           <div>
@@ -58,9 +56,7 @@ function UniversityPage() {
         <ArticleFilters {...filters} articles={articles} />
 
         {loading ? (
-          <p className="section-loading-state" role="status">
-            Loading University publications...
-          </p>
+          <CardGridSkeleton count={6} />
         ) : error ? (
           <ErrorMessage
             title="Unable to load University publications"

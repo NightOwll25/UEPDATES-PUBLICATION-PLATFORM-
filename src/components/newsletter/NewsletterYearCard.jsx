@@ -74,7 +74,7 @@ function NewsletterYearCard({ year, issues, isExpanded, onToggle }) {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Download PDF <span aria-hidden="true">↓</span>
+                        Download <span aria-hidden="true">↓</span>
                       </a>
                     ) : null}
                   </div>

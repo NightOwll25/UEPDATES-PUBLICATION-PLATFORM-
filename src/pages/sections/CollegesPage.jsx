@@ -122,9 +122,6 @@ function CollegesPage() {
             <div>
               <p className="section-eyebrow">ACADEMIC PROGRAMS</p>
               <h2>Explore Colleges</h2>
-              <p className="section-intro">
-                Choose a college to browse its news, stories, and updates.
-              </p>
             </div>
             <span className="section-count">{COLLEGES.length} colleges</span>
           </div>

@@ -53,7 +53,7 @@ function NewsletterSidebar({ newsletters = [] }) {
                 className={`newsletter-file${pdfUrl ? "" : " web"}`}
                 aria-hidden="true"
               >
-                {pdfUrl ? "PDF" : "WEB"}
+                {pdfUrl ? "FILE" : "WEB"}
               </div>
 
               <div className="newsletter-details">
@@ -72,9 +72,9 @@ function NewsletterSidebar({ newsletters = [] }) {
                       href={pdfUrl}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Download the PDF edition of ${newsletter.title}`}
+                      aria-label={`Download ${newsletter.title}`}
                     >
-                      PDF <span aria-hidden="true">↓</span>
+                      Download <span aria-hidden="true">↓</span>
                     </a>
                   )}
 

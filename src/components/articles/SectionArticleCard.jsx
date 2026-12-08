@@ -63,7 +63,7 @@ function SectionArticleCard({ article, featured = false, headingLevel = "h2" }) 
 
         {article.id ? (
           <Link className="section-read-more" to={`/article/${article.id}`}>
-            {featured ? "Read featured story" : "Read article"}{" "}
+            {featured ? "Read latest story" : "Read article"}{" "}
             <span aria-hidden="true">→</span>
           </Link>
         ) : (

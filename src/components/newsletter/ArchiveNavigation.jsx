@@ -15,8 +15,8 @@
  *   onToggleYear      called with a year to open or close it
  *   onToggleMonth     called with (year, month) to open or close it
  *
- * Note: the layout is written as inline `style` objects. They will move
- * into the CSS file in a later step.
+ * Only months that hold publications are listed, so a year does not show
+ * twelve empty rows. Styled in SectionPages.css (.newsletter-archive-sidebar).
  */
 
 import { Link } from "react-router-dom";
@@ -34,171 +34,105 @@ function ArchiveNavigation({
     <aside
       className="newsletter-archive-sidebar"
       aria-label="Publication archive navigation"
-      style={{
-        border: "1px solid #dbeafe",
-        borderRadius: "12px",
-        padding: "18px",
-        background: "#f8fbff",
-      }}
     >
-      {/* Panel heading. */}
-      <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "8px" }}>
-        <span
-          aria-hidden="true"
-          style={{
-            display: "inline-grid",
-            placeItems: "center",
-            width: "38px",
-            height: "38px",
-            borderRadius: "9px",
-            background: "#e0efff",
-            color: "#174a91",
-          }}
-        >
+      <div className="archive-panel-head">
+        <span className="archive-panel-icon" aria-hidden="true">
           ▦
         </span>
-        <h3 style={{ margin: 0 }}>Archive</h3>
+        <h3>Archive</h3>
       </div>
-      <p className="section-intro" style={{ margin: "0 0 16px", fontSize: ".9rem" }}>
+      <p className="archive-panel-intro">
         Expand a year, then a month, to browse its publications.
       </p>
 
-      <div style={{ borderTop: "1px solid #dbeafe", paddingTop: "10px" }}>
-        {/* One block per year. */}
+      <div className="archive-year-list">
         {years.map((yearValue) => {
-          const yearItems = publications.filter((item) => item.archiveYear === yearValue);
+          const yearItems = publications.filter(
+            (item) => item.archiveYear === yearValue,
+          );
           const isYearExpanded = expandedYears.includes(yearValue);
+          // Months that actually hold something, in calendar order.
+          const monthsWithItems = MONTHS.map((monthItem) => ({
+            ...monthItem,
+            items: yearItems.filter(
+              (item) => item.archiveMonth === monthItem.value,
+            ),
+          })).filter((monthItem) => monthItem.items.length > 0);
 
           return (
-            <div key={yearValue} style={{ borderBottom: "1px solid #e4edf8", padding: "5px 0" }}>
-              {/* Year button: click to open or close the year. */}
+            <div key={yearValue} className="archive-year">
               <button
                 type="button"
+                className="archive-year-toggle"
                 onClick={() => onToggleYear(yearValue)}
                 aria-expanded={isYearExpanded}
-                style={{
-                  display: "flex",
-                  width: "100%",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "8px",
-                  padding: "9px 0",
-                  border: 0,
-                  background: "transparent",
-                  color: "#173b72",
-                  font: "inherit",
-                  fontWeight: 700,
-                  textAlign: "left",
-                  cursor: "pointer",
-                }}
               >
-                <span>▦ &nbsp; {yearValue}</span>
-                <span style={{ fontSize: ".78rem", fontWeight: 500, color: "#3167a8" }}>
-                  {yearItems.length} publications &nbsp; {isYearExpanded ? "⌃" : "⌄"}
+                <span className="archive-year-name">{yearValue}</span>
+                <span className="archive-year-meta">
+                  {yearItems.length} publications
+                  <span className="archive-year-chevron" aria-hidden="true">
+                    {isYearExpanded ? "⌃" : "⌄"}
+                  </span>
                 </span>
               </button>
 
-              {/* Months of an open year. */}
               {isYearExpanded && (
-                <div style={{ padding: "0 0 8px 12px" }}>
-                  {MONTHS.map((monthItem) => {
+                <div className="archive-month-list">
+                  {monthsWithItems.length === 0 && (
+                    <p className="archive-empty">
+                      No publications assigned to {yearValue} yet.
+                    </p>
+                  )}
+
+                  {monthsWithItems.map((monthItem) => {
                     const key = `${yearValue}-${monthItem.value}`;
-                    const monthItems = yearItems.filter(
-                      (item) => item.archiveMonth === monthItem.value
-                    );
                     const isMonthExpanded = expandedMonths.includes(key);
 
                     return (
-                      <div key={key} style={{ marginTop: "3px" }}>
-                        {/* Month button: click to open or close the month. */}
+                      <div key={key} className="archive-month">
                         <button
                           type="button"
-                          onClick={() => onToggleMonth(yearValue, monthItem.value)}
+                          className="archive-month-toggle"
+                          onClick={() =>
+                            onToggleMonth(yearValue, monthItem.value)
+                          }
                           aria-expanded={isMonthExpanded}
-                          style={{
-                            display: "flex",
-                            width: "100%",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            gap: "8px",
-                            padding: "8px 10px",
-                            border: 0,
-                            borderRadius: "6px",
-                            background: "transparent",
-                            color: "#456a9e",
-                            textAlign: "left",
-                            cursor: "pointer",
-                            font: "inherit",
-                          }}
                         >
                           <span>{monthItem.label}</span>
-                          <span style={{ fontSize: ".78rem" }}>
-                            {monthItems.length} · {isMonthExpanded ? "⌃" : "⌄"}
+                          <span className="archive-month-count">
+                            {monthItem.items.length}
+                            <span aria-hidden="true">
+                              {isMonthExpanded ? "⌃" : "⌄"}
+                            </span>
                           </span>
                         </button>
 
-                        {/* Publications of an open month. */}
                         {isMonthExpanded && (
-                          <div style={{ padding: "4px 0 8px 14px" }}>
-                            {monthItems.length ? (
-                              monthItems.map((item) =>
-                                item.publicationType === "article" ? (
-                                  // Ordinary article: links to its page on this site.
-                                  <Link
-                                    key={`post-${item.id}`}
-                                    to={`/article/${item.id}`}
-                                    className="newsletter-archive-item-link"
-                                    style={{
-                                      display: "block",
-                                      color: "#456a9e",
-                                      padding: "6px 4px",
-                                      textAlign: "left",
-                                      fontSize: ".86rem",
-                                      textDecoration: "none",
-                                    }}
-                                  >
-                                    • Article: {item.title}
-                                  </Link>
-                                ) : item.pdfUrl ? (
-                                  // Newsletter issue with a PDF: links to the PDF.
-                                  <a
-                                    key={`issue-${item.id}`}
-                                    href={item.pdfUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    style={{
-                                      display: "block",
-                                      color: "#174a91",
-                                      padding: "6px 4px",
-                                      textAlign: "left",
-                                      fontSize: ".86rem",
-                                      textDecoration: "none",
-                                    }}
-                                  >
-                                    ▤ Newsletter: {item.title} ↗
-                                  </a>
-                                ) : (
-                                  // Newsletter issue whose post has no PDF link.
-                                  <span
-                                    key={`issue-${item.id}`}
-                                    style={{
-                                      display: "block",
-                                      color: "#456a9e",
-                                      padding: "6px 4px",
-                                      textAlign: "left",
-                                      fontSize: ".86rem",
-                                    }}
-                                  >
-                                    ▤ Newsletter: {item.title}{" "}
-                                    <span style={{ color: "#788ba5" }}>(PDF link not found in post)</span>
-                                  </span>
-                                )
-                              )
-                            ) : (
-                              <p className="section-date" style={{ margin: "4px 4px 0", fontSize: ".82rem" }}>
-                                No publications this month.
-                              </p>
-                            )}
+                          <div className="archive-publications">
+                            {/* Every entry opens the publication itself; the article
+                                page carries any download, so an issue without a
+                                PDF still has somewhere to go. */}
+                            {monthItem.items.map((item) => (
+                              <Link
+                                key={`${item.publicationType}-${item.id}`}
+                                to={`/article/${item.id}`}
+                                className={
+                                  item.publicationType === "issue"
+                                    ? "archive-publication is-issue"
+                                    : "archive-publication"
+                                }
+                              >
+                                <span
+                                  className="archive-publication-type"
+                                  aria-hidden="true"
+                                >
+                                  {item.publicationType === "issue"
+                                    ? "Issue"
+                                    : "Article"}
+                                </span>
+                                {item.title}
+                              </Link>
+                            ))}
                           </div>
                         )}
                       </div>

@@ -67,9 +67,6 @@ function OfficesPage() {
           <div>
             <p className="section-eyebrow">SERVICES AND ADMINISTRATION</p>
             <h2>More about Administration</h2>
-            <p className="section-intro">
-              Official news and updates from offices and units serving the UEP community.
-            </p>
           </div>
 
           <span className="section-count">{formatPublicationCount(total)}</span>
