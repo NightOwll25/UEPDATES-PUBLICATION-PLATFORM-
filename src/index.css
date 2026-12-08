@@ -35,22 +35,115 @@
 }
 
 :root {
+  color-scheme: light;
   font-family: "DM Sans", Arial, sans-serif;
-  color: #172033;
-  background: #f5f6f8;
+  color: var(--color-text);
+  background: var(--color-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
+  /* ---- Brand palette: raw values live only here ---- */
   --navy: #101e3b;
   --navy-light: #1b3156;
   --gold: #e8b84b;
-  --page-bg: #f5f6f8;
-  --text: #172033;
-  --muted: #687386;
-  --border: #e6e9ef;
-  --card: #ffffff;
+  --gold-soft: #fbf1d8;
+  --gold-deep: #8a6b1f;
+  /* AA-safe gold for small text on light surfaces. */
+  --gold-ink: #6f5312;
+
+  /* ---- Semantic colour ---- */
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f1f3f7;
+  --color-text: #172033;
+  --color-text-muted: #515c70;
+  --color-text-subtle: #5f6a7d;
+  --color-border: #e1e5ec;
+  --color-border-strong: #cfd6e2;
+  --color-brand: var(--navy);
+  --color-brand-strong: #0b1629;
+  --color-accent: var(--gold);
+  --color-accent-ink: var(--gold-ink);
+  --color-focus: #8a6b1f;
+  --color-focus-on-dark: #f2cf7d;
+  --color-success: #1c6a3a;
+  --color-success-bg: #e8f5ee;
+  --color-error: #a52121;
+  --color-error-bg: #fdeeee;
+  --color-placeholder: #5f6a7d;
+  --color-skeleton: #e7ebf2;
+  --color-skeleton-sheen: rgb(255 255 255 / 72%);
+
+  /* ---- Type ---- */
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-display: "Manrope", "DM Sans", sans-serif;
+  --display-serif:
+    "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+    "Times New Roman", serif;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.3125rem, 1.2rem + 0.5vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
+  --text-3xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.25rem);
+  --text-display: clamp(2rem, 1.45rem + 2.4vw, 3rem);
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.35;
+  --leading-normal: 1.6;
+  --leading-relaxed: 1.75;
+  --tracking-wide: 0.08em;
+  /* 40rem keeps prose near 65–70 characters in DM Sans, whose digits are wide. */
+  --measure: 40rem;
+  --measure-narrow: 46ch;
+
+  /* ---- Space: 4pt scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --container: 1280px;
+  --container-wide: 1440px;
+  /* One left rail for full-bleed bars (header, announcement, footer). */
+  --rail: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+
+  /* ---- Radii, elevation, motion ---- */
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 4px;
+  --shadow-xs: 0 1px 2px rgb(23 32 51 / 4%);
+  --shadow-sm: 0 2px 6px rgb(23 32 51 / 5%);
+  --shadow-md: 0 6px 18px rgb(23 32 51 / 7%);
+  --shadow-lg: 0 12px 32px rgb(23 32 51 / 10%);
+  --transition: 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  --focus-ring: 2px solid var(--color-focus);
+
+  /* ---- Legacy aliases so existing rules keep resolving ---- */
+  --text: var(--color-text);
+  --muted: var(--color-text-muted);
+  --border: var(--color-border);
+  --card: var(--color-surface);
+  --page-bg: var(--color-page);
+  --ink: #172033;
+  --ink-muted: var(--color-text-muted);
+  --hairline: #e4e3dd;
+  --paper: #faf9f6;
 }
 
 * {
@@ -58,13 +151,27 @@
 }
 
 html {
-  min-width: 320px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  min-width: 320px;
   min-height: 100vh;
+  color: var(--color-text);
+  background: var(--color-page);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+::selection {
+  color: var(--navy);
+  background: var(--gold);
+}
+
+::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
 }
 
 button,
@@ -91,9 +198,46 @@ button {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-select:focus-visible {
-  outline: 3px solid #e8b84b;
-  outline-offset: 3px;
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Gold-on-navy needs a light ring to stay visible. */
+.hero :focus-visible,
+.home-hero :focus-visible,
+.section-hero :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--color-focus-on-dark);
+}
+
+/* Announce titles and labels read aloud but not on screen. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respect the reader's motion preference for every transition and loop. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
 }
 
 img {
