@@ -38,7 +38,21 @@ export function resolveWordPressUrl(value) {
     return value;
   }
 
-  return value
-    .replaceAll(WP_BASE_URL, window.location.origin)
-    .replaceAll("//uepdates.development", window.location.origin);
+  return (
+    value
+      .replaceAll(WP_BASE_URL, window.location.origin)
+      .replaceAll("//uepdates.development", window.location.origin)
+      // WordPress can report a different origin than the one the dev server
+      // proxies (a LAN address, a staging host). Those files are reachable
+      // through the proxy, so keep upload and asset links same-origin rather
+      // than leaving an address that may no longer exist.
+      .replace(
+        /(?:https?:)?\/\/[^/"'\s]+\/wp-(?:content|includes)\//g,
+        (match) =>
+          match.replace(
+            /^(?:https?:)?\/\/[^/"'\s]+/,
+            window.location.origin,
+          ),
+      )
+  );
 }
