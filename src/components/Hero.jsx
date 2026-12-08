@@ -108,7 +108,7 @@ function Hero({ stories = [], loading = false }) {
             </h1>
             <p className="home-hero-excerpt">{story.excerpt}</p>
             <div className="home-byline">
-              <strong>{story.publisher || "UEPDATES"}</strong>
+              <strong>University Publication and Media Affairs Office</strong>
               {story.dateRaw ? (
                 <time dateTime={story.dateRaw}>{story.date}</time>
               ) : (

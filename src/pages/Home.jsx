@@ -17,6 +17,9 @@ import SectionArticleCard from "../components/articles/SectionArticleCard";
 import NewsletterSidebar from "../components/NewsletterSidebar";
 import LoadMoreButton from "../components/common/LoadMoreButton";
 import PageMetadata from "../components/common/PageMetadata";
+import EmptyState from "../components/common/EmptyState";
+import ErrorMessage from "../components/common/ErrorMessage";
+import { ArticleListSkeleton } from "../components/common/Skeletons";
 
 const VALID_CATEGORIES = [
   "All Posts",
@@ -145,6 +148,13 @@ function Home() {
     } else {
       setSearchParams({ category: validCategory });
     }
+  }
+
+  function clearFilters() {
+    setSearch("");
+    setMonth("");
+    setYear("");
+    setSearchParams({});
   }
 
   return (
@@ -290,17 +300,18 @@ function Home() {
           </div>
 
           {loading ? (
-            <div className="empty-state" role="status">
-              <p>Loading articles from UEPDATES...</p>
-            </div>
+            <ArticleListSkeleton count={4} />
           ) : error ? (
-            <div className="empty-state">
-              <h3>Unable to load articles</h3>
-              <p>{error}</p>
-              <button type="button" onClick={() => window.location.reload()}>
-                Try again
-              </button>
-            </div>
+            <ErrorMessage
+              title="Unable to load articles"
+              message={error}
+              hint="The publication server may be busy. Reload to try again."
+              action={
+                <button type="button" onClick={() => window.location.reload()}>
+                  Try again
+                </button>
+              }
+            />
           ) : visibleArticles.length > 0 ? (
             <>
               <div className="home-news-list">
@@ -315,16 +326,23 @@ function Home() {
               />
             </>
           ) : (
-            <div className="empty-state">
-              <h3>
-                {hasFilters ? "No articles found" : "No published articles yet"}
-              </h3>
-              <p>
-                {hasFilters
-                  ? "No updates match the selected category, search, or date."
-                  : "Published WordPress posts will appear here."}
-              </p>
-            </div>
+            <EmptyState
+              title={
+                hasFilters ? "No articles found" : "No published articles yet"
+              }
+              icon={hasFilters ? "⌕" : "◍"}
+              action={
+                hasFilters ? (
+                  <button type="button" onClick={clearFilters}>
+                    Clear filters
+                  </button>
+                ) : null
+              }
+            >
+              {hasFilters
+                ? "No updates match the selected category, search, or date. Clear the filters to see everything again."
+                : "Published WordPress posts will appear here."}
+            </EmptyState>
           )}
         </section>
 
