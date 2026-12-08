@@ -1,5 +1,16 @@
 # Assumes the built frontend is installed at /opt/uepdates/frontend and its
 # environment file is /etc/uepdates/frontend.env. Adjust the Node path if needed.
+#
+# The site's URLs are NOT in this unit: they come from EnvironmentFile above.
+# To move the deployment to a LAN address, edit only that file (UEPDATES_SITE_URL,
+# UEPDATES_WP_BASE_URL, and UEPDATES_ALLOW_HTTP=true for plain HTTP) and run
+# `systemctl restart uepdates-frontend`. A rebuild is not needed — server.mjs
+# reads the environment each time it starts.
+#
+# Because Node only ever listens on PORT (4173) on all interfaces, the browser
+# can reach either http://<host>:4173 directly (open that port in the firewall)
+# or the nginx vhost in front of it. Prefer nginx: it keeps one address, adds
+# gzip and TLS, and is the only place CORS headers come from.
 [Unit]
 Description=UEPDATES Public Frontend
 After=network-online.target
