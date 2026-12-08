@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { toggleArticleLike } from "../api/wordpress";
+import {
+  IconHeart,
+  IconComment,
+  IconShare,
+} from "./common/ActionIcons";
 
 function ArticleCard({ article }) {
   const [liked, setLiked] = useState(Boolean(article.liked));
@@ -79,7 +84,7 @@ function ArticleCard({ article }) {
         <div className="article-source">
           <img className="source-avatar" src="/uep-logo.png" alt="" />
           <div className="source-details">
-            <strong>{article.publisher}</strong>
+            <strong>University Publication and Media Affairs Office</strong>
             <span>
               {article.category} ·{" "}
               {article.dateRaw ? (
@@ -114,15 +119,15 @@ function ArticleCard({ article }) {
               disabled={likeUpdating}
               onClick={handleLike}
             >
-              <span aria-hidden="true">👍</span>{" "}
+              <IconHeart filled={liked} />
               {likeUpdating ? "Updating..." : liked ? "Unlike" : "Like"}{" "}
               <span className="like-count">{likeCount}</span>
             </button>
             <Link className="article-action" to={`${articlePath}#comments`}>
-              <span aria-hidden="true">▢</span> Comment
+              <IconComment /> Comment
             </Link>
             <button className="article-action" type="button" onClick={shareArticle}>
-              <span aria-hidden="true">↗</span>{" "}
+              <IconShare />{" "}
               {copied ? "Link copied!" : "Share"}
             </button>
           </div>
