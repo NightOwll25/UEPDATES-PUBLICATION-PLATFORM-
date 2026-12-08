@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const currentYear = new Date().getFullYear();
 
 function Footer() {
@@ -16,6 +18,9 @@ function Footer() {
           <div className="footer-resources">
             <h2>Resources</h2>
             <ul className="footer-link-list">
+              <li>
+                <Link to="/welcome">Welcome</Link>
+              </li>
               <li>
                 <a
                   href="https://uep.edu.ph/"

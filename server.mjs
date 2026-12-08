@@ -105,6 +105,7 @@ const cacheLifetime = 5 * 60 * 1000;
 const metadataCacheMax = 200;
 const frontendRoutes = new Set([
   "/",
+  "/welcome",
   "/university",
   "/campus",
   "/colleges",

@@ -13,6 +13,7 @@ import CollegesPage from "./pages/sections/CollegesPage";
 import OfficesPage from "./pages/sections/OfficesPage";
 import NewsletterPage from "./pages/sections/NewsletterPage";
 import AnnouncementsPage from "./pages/sections/AnnouncementsPage";
+import LandingPage from "./pages/LandingPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
       <Routes>
         {/* Homepage and individual article page. */}
         <Route path="/" element={<Home />} />
+        <Route path="/welcome" element={<LandingPage />} />
         <Route path="/article/:id" element={<ArticlePage />} />
 
         {/* Publication sections. Offices and Announcements still use
